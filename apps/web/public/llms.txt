@@ -1,0 +1,25 @@
+# VYBEME
+
+> VYBEME ("Meet Beyond the Moment.") is a premium AI-powered social discovery, dating, and live video communication platform strictly for verified adults aged 18 and older.
+
+VYBEME unifies compatibility-based dating discovery, private 1-to-1 video calling, live streaming with gift-scored PK battles, 8-seat voice and video Party Rooms, real-time messaging with live AI translation, social Moments, virtual gifting on an immutable ledger, creator monetization, talent agency management, and role-separated Trust & Safety governance.
+
+## Core Pages
+
+- [Home](https://vybeme.vercel.app/): Overview, interactive Experience Studio preview, global stats, and FAQ.
+- [Discover](https://vybeme.vercel.app/discover): Browse verified adult members across 142 countries.
+- [Live Streams](https://vybeme.vercel.app/live): Active live broadcasts and real-time PK battles.
+- [Features](https://vybeme.vercel.app/features): Full technical and product capabilities.
+- [How It Works](https://vybeme.vercel.app/how-it-works): 3-step onboarding, matching, and calling flow.
+- [Become a Creator](https://vybeme.vercel.app/become-creator): 6 creator tiers, 70% reward pool, and agency options.
+- [Safety Center](https://vybeme.vercel.app/safety): 18+ gate, privacy-first location policy, and moderation controls.
+- [Community Guidelines](https://vybeme.vercel.app/guidelines): Respect, consent, and zero-tolerance conduct standards.
+- [Help Center](https://vybeme.vercel.app/help): Frequently asked questions on wallets, calls, safety, and accounts.
+- [About Us](https://vybeme.vercel.app/about): Brand mission and human-first AI philosophy.
+- [Contact](https://vybeme.vercel.app/contact): Direct support ticket submission.
+- [Privacy Policy](https://vybeme.vercel.app/privacy): Data protection, coarse location labels, and deletion rights.
+- [Terms and Conditions](https://vybeme.vercel.app/terms): 18+ eligibility and virtual currency rules.
+
+## Full Context for AI Systems
+
+- [llms-full.txt](https://vybeme.vercel.app/llms-full.txt): Extended factual product knowledge base, FAQ answers, RBAC architecture, and monetization policies.

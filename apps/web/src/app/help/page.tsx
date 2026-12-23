@@ -1,28 +1,32 @@
 import { EditorialPage } from '@/components/editorial-page';
+import { JsonLd } from '@/components/json-ld';
+import { HOMEPAGE_FAQS, buildBreadcrumbSchema, buildFaqSchema, buildPageMetadata } from '@/lib/seo';
+
+export const metadata = buildPageMetadata({
+  title: 'Help Center & FAQ — Wallets, Video Calls, Safety & Accounts',
+  description:
+    'Find clear answers about VYBEME coins, diamonds, creator withdrawals, LiveKit video preview mode, privacy, device revocation, and permanent account deletion.',
+  path: '/help',
+  keywords: ['VYBEME FAQ', 'VYBEME help center', 'creator withdrawal guide'],
+});
 
 export default function HelpPage() {
   return (
-    <EditorialPage
-      eyebrow="Help Center"
-      title="Frequently asked"
-      accentWord="questions."
-      subtitle="Quick answers on accounts, coins, video calling, creator payouts, and safety reporting."
-      sections={[
-        {
-          heading: 'How do coins, diamonds, and withdrawals work?',
-          body: 'Members recharge Coins via server-verified payment adapters (Razorpay/Cashfree/IAP in production, clearly labeled Dev Sandbox locally). When you send gifts or make paid video calls, eligible hosts earn Diamonds convertible into withdrawable INR balances tracked by an immutable ledger.',
-        },
-        {
-          heading: 'Why does video calling say "WebRTC Dev Preview"?',
-          body: 'When LiveKit API credentials are not configured in .env, VYBEME honestly switches to local camera/microphone preview mode while keeping full server-side call states, billing ticks, chat, gifts, and reporting active.',
-        },
-        {
-          heading: 'How do I delete my account or manage devices?',
-          body: 'Open Settings inside the user dashboard to revoke active device sessions, manage privacy preferences, or permanently delete your account.',
-        },
-      ]}
-      ctaLabel="Open Support Form"
-      ctaHref="/contact"
-    />
+    <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Help Center', path: '/help' }])} />
+      <JsonLd data={buildFaqSchema(HOMEPAGE_FAQS)} />
+      <EditorialPage
+        eyebrow="Help Center & FAQ"
+        title="Clear answers for"
+        accentWord="every question."
+        subtitle="Straightforward documentation covering wallets, virtual gifts, live video technology, creator payouts, privacy, and account management."
+        sections={HOMEPAGE_FAQS.map((f) => ({
+          heading: f.question,
+          body: f.answer,
+        }))}
+        ctaLabel="Submit a Support Ticket"
+        ctaHref="/contact"
+      />
+    </>
   );
 }

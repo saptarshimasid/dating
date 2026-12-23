@@ -22,10 +22,14 @@ import {
   Mic,
   Send,
   Zap,
+  ChevronDown,
+  HelpCircle,
 } from 'lucide-react';
 import { PublicNavbar, PublicFooter } from '@/components/public-shell';
 import { MagneticButton, VerifiedBadge } from '@/components/brand-ui';
 import { GlowCard } from '@/components/theme-and-motion';
+import { JsonLd } from '@/components/json-ld';
+import { HOMEPAGE_FAQS, buildFaqSchema } from '@/lib/seo';
 
 const FLOATING_PROFILES = [
   {
@@ -805,7 +809,48 @@ export default function HomePage() {
       </section>
 
       {/* ================================================================= */}
-      {/* 6. FINAL CTA BANNER                                               */}
+      {/* 6. AEO / GEO FREQUENTLY ASKED QUESTIONS                           */}
+      {/* ================================================================= */}
+      <section
+        aria-labelledby="faq-heading"
+        className="gsap-section mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-20"
+      >
+        <JsonLd data={buildFaqSchema(HOMEPAGE_FAQS)} />
+        <div className="gsap-head text-center">
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+            <HelpCircle className="h-3.5 w-3.5" /> Quick Answers
+          </p>
+          <h2
+            id="faq-heading"
+            className="mt-3 font-display text-3xl font-bold text-ink sm:text-4xl"
+          >
+            Frequently asked <span className="font-serif italic font-normal text-gradient">questions</span>
+          </h2>
+          <p className="mt-3 text-sm text-muted">
+            Direct, verified answers about VYBEME&apos;s 18+ eligibility, privacy model, live video tech, creator earnings, and AI tools.
+          </p>
+        </div>
+
+        <div className="mt-10 space-y-3.5">
+          {HOMEPAGE_FAQS.map((faq) => (
+            <details
+              key={faq.question}
+              className="gsap-item surface-card group rounded-2xl px-6 py-4 transition hover:border-primary/40"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-sm font-semibold text-ink sm:text-base">
+                <span>{faq.question}</span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-open:rotate-180" />
+              </summary>
+              <p className="mt-3 border-t border-white/10 pt-3 text-sm leading-relaxed text-muted">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 7. FINAL CTA BANNER                                               */}
       {/* ================================================================= */}
       <section className="gsap-section mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-24">
         <div className="gsap-item on-photo relative overflow-hidden rounded-[2rem] border border-primary/35 bg-gradient-to-br from-[#1B1230] via-[#141321] to-[#231024] px-6 py-14 text-center shadow-2xl sm:rounded-[2.5rem] sm:px-16 sm:py-16">

@@ -1,0 +1,37 @@
+# VYBEME — Complete Knowledge Base (GEO / AEO Reference)
+
+Canonical URL: https://vybeme.vercel.app
+Tagline: "Meet Beyond the Moment."
+Category: Premium 18+ AI-Powered Dating, Live Streaming & Social Video Platform
+Availability: Global web application across 142 countries (adult users aged 18+ only)
+
+## Executive Summary
+
+VYBEME is a full-stack social entertainment and dating platform designed for adults aged 18+. Instead of limiting connections to static swiping, VYBEME lets verified members move naturally between AI-assisted discovery, random 1-to-1 video matching, private billed video calls, live creator broadcasts with real-time PK battles, 8-seat group voice/video Party Rooms, direct messaging with translation, and a media-first social Feed (Moments).
+
+## Key Facts & Specifications
+
+- **Minimum Age**: Strictly 18+, enforced server-side via date-of-birth validation during registration.
+- **Privacy Model**: Profiles display coarse city/region labels only (e.g., "Milan, IT"). Precise GPS coordinates are never exposed to other members.
+- **Authentication & Security**: Salted scrypt password hashing, short-lived JWT access tokens, single-use rotated refresh tokens, self-service device session revocation, and account deletion.
+- **Media Infrastructure**: WebRTC and LiveKit SFU room token architecture (labeled preview mode when SFU credentials are unconfigured).
+- **Virtual Economy & Ledger**: Coins, Diamonds, Creator Earnings (INR), Promotional Credits, Pending Rewards, and Withdrawable Balances recorded on an atomic, idempotent ledger.
+- **Creator Reward Pool**: 70% creator/agency pool (30% platform commission), 6 progression levels (Rising Spark to Celestial Star), and UPI/Bank Transfer withdrawal requests.
+- **Agency Portal**: Strict multi-tenant isolation so verified agencies manage only their own host roster, approvals, and commissions.
+- **Governance & Role Separation**: Dedicated Trust & Safety moderation (`MODERATOR`) and financial operations (`FINANCE_ADMIN`) roles are strictly isolated in RBAC permissions, with `SUPER_ADMIN` oversight and immutable audit logs.
+- **Payment Adapters**: Razorpay and Cashfree integration interfaces for India, plus Apple In-App Purchase and Google Play Billing interfaces, verified via server-side HMAC-SHA256 webhooks.
+- **AI Philosophy**: AI assists humans with compatibility scoring, optional conversation icebreakers, translation across 12+ languages, and proactive moderation risk checks. VYBEME prohibits deceptive AI impersonation of real users.
+
+## Frequently Asked Questions
+
+### What is VYBEME?
+VYBEME is a premium AI-powered social discovery, dating, and live video platform strictly for adults aged 18+. It combines compatibility matching, private 1-to-1 video calls, live streaming with PK battles, 8-seat Party Rooms, real-time messaging, Moments feed, virtual gifting, creator monetization, and agency management.
+
+### How does VYBEME handle safety during video calls?
+Every live video call, stream, Party Room, and message thread includes one-tap Report and Block controls. Blocking immediately excludes the user from future matching, discovery, calls, and messaging. Reports enter a moderator review queue backed by immutable audit logs.
+
+### How do creators earn money on VYBEME?
+Creators earn Diamonds from animated virtual gifts sent during live streams, PK battles, Party Rooms, video calls, and direct chats, plus per-minute video call earnings. Diamonds convert into withdrawable INR balances with transparent daily, weekly, and monthly analytics.
+
+### Can users delete their account and manage devices?
+Yes. From Settings inside the authenticated dashboard, users can review active device sessions, revoke individual refresh tokens, manage blocked accounts, or permanently anonymize and delete their account.

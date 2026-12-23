@@ -1,22 +1,34 @@
 import { EditorialPage } from '@/components/editorial-page';
+import { JsonLd } from '@/components/json-ld';
+import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
+
+export const metadata = buildPageMetadata({
+  title: 'Privacy Policy — Coarse Location & Encrypted Sessions',
+  description:
+    'Read how VYBEME protects member data with coarse city labels only, salted scrypt password hashing, rotated refresh tokens, device revocation, and permanent account deletion.',
+  path: '/privacy',
+});
 
 export default function PrivacyPage() {
   return (
-    <EditorialPage
-      eyebrow="Privacy Policy"
-      title="Privacy by"
-      accentWord="design."
-      subtitle="We collect only what powers authentic connections and never sell your personal location or private messages."
-      sections={[
-        {
-          heading: 'Coarse Location & Consent',
-          body: 'Profiles display coarse city/region labels only (e.g., "Milan, IT"). Precise coordinates are never shared with other members and distance discovery requires explicit consent.',
-        },
-        {
-          heading: 'Session Security & Account Deletion',
-          body: 'Authentication uses short-lived JWT access tokens and rotated hashed refresh tokens. You can revoke any device or delete your account at any time from Settings.',
-        },
-      ]}
-    />
+    <>
+      <JsonLd data={buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Privacy Policy', path: '/privacy' }])} />
+      <EditorialPage
+        eyebrow="Privacy Policy"
+        title="Privacy by"
+        accentWord="design."
+        subtitle="We collect only what powers safe, meaningful adult connections and never sell your private messages or expose precise geolocation."
+        sections={[
+          {
+            heading: 'Coarse Location Privacy & Consent',
+            body: 'Member profiles display coarse city or region labels only (e.g., "Milan, IT"). Precise GPS coordinates are never exposed to other users, and approximate distance matching requires explicit opt-in consent.',
+          },
+          {
+            heading: 'Encrypted Sessions & Right to Delete',
+            body: 'Passwords use salted scrypt hashing, sessions rotate single-use hashed refresh tokens, and every member can revoke active devices or permanently anonymize and delete their account in Settings.',
+          },
+        ]}
+      />
+    </>
   );
 }
