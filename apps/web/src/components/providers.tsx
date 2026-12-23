@@ -69,6 +69,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
       .then((res) => updateWallet(res.wallet))
       .catch(() => {});
 
+    // Only open Socket.IO when a dedicated WebSocket backend URL is configured
+    if (!WS_BASE) {
+      return;
+    }
+
     const s = io(WS_BASE, {
       auth: { token: accessToken },
       transports: ['websocket', 'polling'],

@@ -1,10 +1,13 @@
 'use client';
 
+// Default to same-origin `/api/v1` so Vercel serverless & local single-origin work automatically.
+// Override with NEXT_PUBLIC_API_URL when pointing to a dedicated NestJS backend.
 export const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api/v1';
+  process.env.NEXT_PUBLIC_API_URL || '/api/v1';
 
+// Empty by default so Vercel serverless deployments do not spam failed localhost WebSocket connects.
 export const WS_BASE =
-  process.env.NEXT_PUBLIC_WS_URL || 'http://localhost:4000';
+  process.env.NEXT_PUBLIC_WS_URL || '';
 
 export class ApiError extends Error {
   status: number;
