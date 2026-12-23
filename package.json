@@ -1,0 +1,30 @@
+{
+  "name": "vybeme-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VYBEME — Premium AI-Powered Dating & Social Video Platform",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build --workspace=@vybeme/config && npm run build --workspace=@vybeme/types && npm run build --workspace=@vybeme/validation",
+    "build": "npm run build:packages && npm run build --workspace=@vybeme/api && npm run build --workspace=@vybeme/web",
+    "dev:api": "npm run dev --workspace=@vybeme/api",
+    "dev:web": "npm run dev --workspace=@vybeme/web",
+    "dev": "npx concurrently -k -n API,WEB -c magenta,cyan \"npm run dev:api\" \"npm run dev:web\"",
+    "test": "npm run test --workspace=@vybeme/api",
+    "lint": "npm run lint --workspace=@vybeme/web",
+    "db:generate": "prisma generate --schema=database/prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema=database/prisma/schema.prisma",
+    "db:seed": "npx tsx database/seeds/seed.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

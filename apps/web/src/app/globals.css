@@ -1,0 +1,314 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html[data-theme='dark'] {
+  --bg-rgb: 9 8 18;
+  --surface-rgb: 20 19 33;
+  --surface-2-rgb: 29 26 44;
+  --ink-rgb: 255 255 255;
+  --muted-rgb: 165 161 181;
+  --glass-bg: rgba(20, 19, 33, 0.56);
+  --glass-strong-bg: rgba(18, 16, 32, 0.80);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --surface-card-bg: linear-gradient(155deg, rgba(35, 30, 56, 0.58) 0%, rgba(18, 16, 32, 0.72) 100%);
+  --surface-card-border: rgba(255, 255, 255, 0.1);
+  --band-alt-bg: #0d0b18;
+  --footer-bg: #07060f;
+  --sidebar-bg: rgba(12, 11, 23, 0.88);
+  --primary: #a855f7;
+  --secondary: #ec4899;
+  --accent: #fb7185;
+  --scrollbar-thumb-active: rgba(168, 85, 247, 0.62);
+  --scrollbar-thumb-hover: rgba(236, 72, 153, 0.8);
+  color-scheme: dark;
+}
+
+html[data-theme='light'] {
+  --bg-rgb: 249 246 255;
+  --surface-rgb: 255 255 255;
+  --surface-2-rgb: 240 234 252;
+  --ink-rgb: 20 14 36;
+  --muted-rgb: 92 84 115;
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-strong-bg: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(124, 58, 237, 0.15);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --surface-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 238, 255, 0.72) 100%);
+  --surface-card-border: rgba(124, 58, 237, 0.14);
+  --band-alt-bg: #f1ebfc;
+  --footer-bg: #ebe3fa;
+  --sidebar-bg: rgba(255, 255, 255, 0.82);
+  --scrollbar-thumb-active: rgba(147, 51, 234, 0.5);
+  --scrollbar-thumb-hover: rgba(236, 72, 153, 0.75);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: rgb(var(--bg-rgb));
+  color: rgb(var(--ink-rgb));
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================================
+   AUTO-HIDE SCROLLBAR: Hidden by default, visible smoothly while scrolling
+   ========================================================================= */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+html.is-scrolling {
+  scrollbar-color: var(--scrollbar-thumb-active) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+  transition: background-color 280ms ease;
+}
+html.is-scrolling::-webkit-scrollbar-thumb,
+html.is-scrolling *::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb-active);
+}
+html.is-scrolling::-webkit-scrollbar-thumb:hover,
+html.is-scrolling *::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* =========================================================================
+   LIGHT-MODE HARMONIZATION
+   Ensures all dashboard, portal & editorial screens look crafted in Light
+   mode while keeping white text over dark photography & gradient buttons.
+   ========================================================================= */
+html[data-theme='light'] .band-alt {
+  background-color: var(--band-alt-bg);
+}
+html[data-theme='light'] .site-footer {
+  background-color: var(--footer-bg);
+  border-top-color: rgba(124, 58, 237, 0.14);
+}
+html[data-theme='light'] .app-sidebar {
+  background: var(--sidebar-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-right-color: rgba(124, 58, 237, 0.14);
+}
+html[data-theme='light'] .hero-section {
+  background-color: #140f24;
+}
+html[data-theme='light'] .surface-card h1,
+html[data-theme='light'] .surface-card h2,
+html[data-theme='light'] .surface-card h3,
+html[data-theme='light'] .surface-card h4,
+html[data-theme='light'] .glass-strong h1,
+html[data-theme='light'] .glass-strong h2,
+html[data-theme='light'] .glass-strong h3,
+html[data-theme='light'] .theme-ink,
+html[data-theme='light'] main > div > h1,
+html[data-theme='light'] main > div > div > h1,
+html[data-theme='light'] main > h1,
+html[data-theme='light'] main h2,
+html[data-theme='light'] main > div > div > h2,
+html[data-theme='light'] header .text-white,
+html[data-theme='light'] aside .text-white,
+html[data-theme='light'] footer .text-white,
+html[data-theme='light'] .site-footer h4,
+html[data-theme='light'] nav .text-white,
+html[data-theme='light'] .surface-card strong,
+html[data-theme='light'] .surface-card .font-bold.text-white,
+html[data-theme='light'] .surface-card .font-semibold.text-white,
+html[data-theme='light'] .surface-card .font-medium.text-white,
+html[data-theme='light'] .glass-strong .text-white:not(.btn-primary):not(.keep-white),
+html[data-theme='light'] table .text-white,
+html[data-theme='light'] select.text-white,
+html[data-theme='light'] input.text-white,
+html[data-theme='light'] textarea.text-white {
+  color: rgb(var(--ink-rgb));
+}
+html[data-theme='light'] .hero-section .text-white,
+html[data-theme='light'] .on-photo .text-white,
+html[data-theme='light'] .on-photo h1,
+html[data-theme='light'] .on-photo h2,
+html[data-theme='light'] .on-photo h3,
+html[data-theme='light'] .btn-primary,
+html[data-theme='light'] .btn-primary .text-white,
+html[data-theme='light'] .keep-white,
+html[data-theme='light'] .bg-primary.text-white,
+html[data-theme='light'] .bg-secondary.text-white,
+html[data-theme='light'] .bg-accent.text-white,
+html[data-theme='light'] .bg-vybe-gradient.text-white,
+html[data-theme='light'] .bg-vybe-gradient .text-white {
+  color: #ffffff !important;
+}
+html[data-theme='light'] .on-photo .text-muted {
+  color: rgba(255, 255, 255, 0.78);
+}
+html[data-theme='light'] .border-white\/10,
+html[data-theme='light'] .border-white\/15,
+html[data-theme='light'] .border-white\/\[0\.07\],
+html[data-theme='light'] .border-white\/\[0\.06\],
+html[data-theme='light'] .border-white\/5 {
+  border-color: rgba(124, 58, 237, 0.14);
+}
+html[data-theme='light'] .bg-white\/5,
+html[data-theme='light'] .bg-white\/\[0\.03\],
+html[data-theme='light'] .bg-white\/\[0\.04\] {
+  background-color: rgba(124, 58, 237, 0.06);
+}
+html[data-theme='light'] .hover\:bg-white\/5:hover,
+html[data-theme='light'] .hover\:bg-white\/10:hover,
+html[data-theme='light'] .hover\:bg-white\/\[0\.04\]:hover,
+html[data-theme='light'] .hover\:bg-white\/\[0\.07\]:hover {
+  background-color: rgba(124, 58, 237, 0.1);
+}
+html[data-theme='light'] .hover\:text-white:hover {
+  color: rgb(var(--ink-rgb));
+}
+html[data-theme='light'] .divide-white\/\[0\.06\] > :not([hidden]) ~ :not([hidden]),
+html[data-theme='light'] .divide-white\/\[0\.05\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(124, 58, 237, 0.12);
+}
+
+@layer utilities {
+  .band-alt {
+    background-color: var(--band-alt-bg);
+  }
+  .site-footer {
+    background-color: var(--footer-bg);
+  }
+  .app-sidebar {
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+  }
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), 0 12px 32px -16px rgba(9, 8, 18, 0.45);
+  }
+  .glass-strong {
+    background: var(--glass-strong-bg);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), 0 20px 50px -20px rgba(9, 8, 18, 0.55);
+  }
+  header.glass,
+  header.glass-strong {
+    border: 0 !important;
+    box-shadow: 0 14px 40px -18px rgba(9, 8, 18, 0.55) !important;
+  }
+  .text-gradient {
+    background: linear-gradient(135deg, #c084fc 0%, #ec4899 52%, #fb7185 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .surface-card {
+    background: var(--surface-card-bg);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--surface-card-border);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), 0 16px 40px -22px rgba(9, 8, 18, 0.48);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 280ms ease,
+      box-shadow 280ms ease,
+      background 320ms ease;
+  }
+  .surface-card-interactive:hover {
+    transform: translateY(-4px);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), 0 24px 48px -20px rgba(168, 85, 247, 0.28);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #a855f7 0%, #ec4899 65%, #fb7185 100%);
+    background-size: 160% 160%;
+    color: #fff;
+    box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.65);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms ease,
+      filter 200ms ease,
+      background-position 400ms ease;
+  }
+  .btn-primary:hover {
+    background-position: 100% 50%;
+    filter: brightness(1.06);
+    box-shadow: 0 16px 38px -8px rgba(236, 72, 153, 0.68);
+  }
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Honor reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle atmospheric noise grain overlay */
+.bg-grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.022;
+  background-image: radial-gradient(rgba(168, 85, 247, 0.85) 0.6px, transparent 0.6px);
+  background-size: 24px 24px;
+}
+
+/* Cursor-reactive glow spotlight card */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+}
+.glow-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(168, 85, 247, 0.18),
+    rgba(236, 72, 153, 0.06) 40%,
+    transparent 70%
+  );
+  transition: opacity 280ms ease;
+}
+.glow-card:hover::after {
+  opacity: 1;
+}
